@@ -3,13 +3,24 @@ window.FVA = {
   demoReview: true, // shows Approve / Reject in the Logbook until staff review exists; set to false then
   points: { // Aurora Points are earned in Career mode only; bonus = flat on-time filing bonus
     haul: [
-      { name: 'Short', max: 2, ap: 300, bonus: 0 },
-      { name: 'Medium', max: 6, ap: 900, bonus: 50 },
-      { name: 'Long', max: 15, ap: 1700, bonus: 100 },
-      { name: 'Ultra-long', max: Infinity, ap: 2500, bonus: 150 }
+      { name: 'Short', range: '<2h', max: 2, ap: 300, bonus: 0 },
+      { name: 'Medium', range: '2–6h', max: 6, ap: 900, bonus: 50 },
+      { name: 'Long', range: '6–15h', max: 15, ap: 1700, bonus: 100 },
+      { name: 'Ultra-long', range: '15h+', max: Infinity, ap: 2500, bonus: 150 }
     ],
     spotlight: [] // sectors that pay 2×, written like 'EFHK-KJFK'; comes from the database later
   },
+  routes: [ // sample routes; the real route list comes from the database later
+    { dep: 'EFHK', arr: 'EETN', from: 'Helsinki', to: 'Tallinn', mins: 35 },
+    { dep: 'EFHK', arr: 'ESSA', from: 'Helsinki', to: 'Stockholm', mins: 65 },
+    { dep: 'EFHK', arr: 'EDDF', from: 'Helsinki', to: 'Frankfurt', mins: 155 },
+    { dep: 'EFHK', arr: 'EGLL', from: 'Helsinki', to: 'London', mins: 185 },
+    { dep: 'EFHK', arr: 'LEMD', from: 'Helsinki', to: 'Madrid', mins: 260 },
+    { dep: 'EFHK', arr: 'VIDP', from: 'Helsinki', to: 'Delhi', mins: 355 },
+    { dep: 'EFHK', arr: 'KJFK', from: 'Helsinki', to: 'New York', mins: 525 },
+    { dep: 'EFHK', arr: 'RJTT', from: 'Helsinki', to: 'Tokyo', mins: 570 },
+    { dep: 'EFHK', arr: 'VHHH', from: 'Helsinki', to: 'Hong Kong', mins: 585 }
+  ],
   fleet: ['Embraer E190', 'Airbus A319', 'Airbus A320', 'Airbus A320neo', 'Airbus A321', 'Airbus A321neo', 'Dash 8-Q400', 'Airbus A330', 'Airbus A350', 'Boeing 737', 'Boeing 787', 'Boeing 777', 'Boeing 747', 'Airbus A380'],
   ranks: [
     { name: 'Aurora', hours: 0, blurb: 'Welcome aboard. Your career begins here.', perks: ['E190 · A319 · A320 · A321 · Dash 8-Q400', 'Casual Mode'] },
